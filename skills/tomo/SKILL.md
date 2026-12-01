@@ -2,7 +2,7 @@
 name: tomo
 description: Build, test and fix a business's WhatsApp and Instagram customer journey on Tomo through its builder MCP server. A journey is a folder of files (stages, flows, agents, actions, knowledge, test scenarios) edited in drafts, merged into develop or preview, and promoted to Live. Use when the user mentions Tomo, a client's bot or journey, stages, agents, flows, test runs, team feedback on conversations, WhatsApp templates or going live, or when the tomo MCP server's tools (status, get_journey) are available.
 metadata:
-  version: "2026.11.30.2"
+  version: "2026.12.01.1"
 ---
 
 # Tomo
@@ -19,6 +19,7 @@ Tomo step first. A code step is a closed box on the builder's journey screen: th
 - choose a way by what the customer means: decide (a decisions model, its answers each with next), or a message trigger's meaning filter
 - count what happened: first what Tomo counts: conversation.customerMessages, botMessages, unanswered, proactiveSent, and blocks.<id>.visits (a step's runs in this run); a memory { add: 1 } only for what neither counts
 - save or clear a value: memory (state.<k> for the run, contact.<k> for the person; null clears; a list field: append, update, upsert, remove)
+- answer a question customers ask often with one fixed answer, before any model: answers (a table of questions and answers in knowledge/<name>.yaml, matched by meaning; no match goes on to the agent)
 - pull a fact out of what the customer wrote: an agent with output fields, or save_contact with contactFields
 - dates, numbers and words in a message: placeholders with helpers: since, within, add, format, plus, minus, length, default, find, key; {{conversation.messages | turn | last: 5 | from: customer | tapped | text}}
 - do it once, or know it was already sent: marks: <name> on the send, then a condition on conversation.messages | sent: <name> (| marked, | step, | within, | before)
