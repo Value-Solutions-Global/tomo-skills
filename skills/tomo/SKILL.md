@@ -2,7 +2,7 @@
 name: tomo
 description: Build, test and fix a business's WhatsApp and Instagram customer journey on Tomo through its builder MCP server. A journey is a folder of files (stages, flows, agents, actions, knowledge, test scenarios) edited in drafts, merged into develop or preview, and promoted to Live. Use when the user mentions Tomo, a client's bot or journey, stages, agents, flows, test runs, team feedback on conversations, WhatsApp templates or going live, or when the tomo MCP server's tools (status, get_journey) are available.
 metadata:
-  version: "2026.12.01.1"
+  version: "2026.12.02.2"
 ---
 
 # Tomo
@@ -22,6 +22,7 @@ Tomo step first. A code step is a closed box on the builder's journey screen: th
 - answer a question customers ask often with one fixed answer, before any model: answers (a table of questions and answers in knowledge/<name>.yaml, matched by meaning; no match goes on to the agent)
 - pull a fact out of what the customer wrote: an agent with output fields, or save_contact with contactFields
 - dates, numbers and words in a message: placeholders with helpers: since, within, add, format, plus, minus, length, default, find, key; {{conversation.messages | turn | last: 5 | from: customer | tapped | text}}
+- narrow a list (her messages, her threads, a list field, an outside answer): by a key, a number, a date, empty or not: helpers: where, reject, find, first, last, latest, earliest, within, before, length, key; {{contact.orders | where: total, gt, 100 | earliest: placed | key: id}}
 - do it once, or know it was already sent: marks: <name> on the send, then a condition on conversation.messages | sent: <name> (| marked, | step, | within, | before)
 - send text, buttons, a list, a file, a template, and wait for the answer: operation send (buttons, list, cards, form, location; next, other, noReply) and send_template
 - label, assign, team, status, stage, note, handoff, pause, block, hand to an agent: the operation of that name (label, assign, team, status, set_stage, note, handoff, pause_bot, block, add_agent, distribute)
@@ -30,7 +31,7 @@ Tomo step first. A code step is a closed box on the builder's journey screen: th
 - tell an outside system something happened: operation webhook (POST, Idempotency-Key, sign, retry)
 - answer the caller of a webhook trigger: respond
 - wait, follow up later, stop a follow up, wait for a person to approve: operation wait, start_timer with a timer trigger (or an agent's timer:<id> tool), cancel_timer, approval; a date in a contact field: a date trigger
-- repeat for every item of a list: for_each ({{item}} inside)
+- repeat for every item of a list, or of the items a filter keeps: for_each ({{item}} inside); items takes the list helpers: items: "contact.orders | where: total, gt, 100 | first: 5"
 - the same steps from several places: a called flow (kind: called) and a call step
 - run things side by side: parallel
 - check an answer before it goes out: an agent's guard (every reply of that agent); a guardrail step for one place in a flow
@@ -38,7 +39,7 @@ Tomo step first. A code step is a closed box on the builder's journey screen: th
 A code step is only for:
 
 - math past plus and minus: multiply, divide, a percent, rounding, a sum or average over a list
-- reshaping a list no path reads as it is: filter, sort, group, remove duplicates or join the items of an outside answer
+- reshaping a list no path or helper reads as it is: sort, group, remove duplicates or join the items of an outside answer
 - text work no helper does: cut, replace, split, change case (to compare, a condition's ignoreCase), or pull a value out with a pattern
 - outside calls with logic between them in one step: paging until done, or a token or signature an action's sign cannot make
 - reading an outside system from a run with no conversation (a schedule, or a webhook naming no person), where an action step cannot run
