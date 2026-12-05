@@ -2,7 +2,7 @@
 name: tomo
 description: Build, test and fix a business's WhatsApp and Instagram customer journey on Tomo through its builder MCP server. A journey is a folder of files (stages, workflows, agents, actions, knowledge, test scenarios) edited in drafts, merged into develop or preview, and promoted to Live. Use when the user mentions Tomo, a client's bot or journey, stages, agents, flows, test runs, team feedback on conversations, WhatsApp templates or going live, or when the tomo MCP server's tools (status, get_journey) are available.
 metadata:
-  version: "2026.12.04.1"
+  version: "2026.12.04.2"
 ---
 
 # Tomo
@@ -115,7 +115,7 @@ When a run fails, the customer is left waiting and only the error trigger hears 
 
 Where values live: where the person is in the journey is a stage; which question comes next is read from the facts (is the answer's field set) or from a send step that waits for the answer; counts and times are conversation facts (conversation.botMessages, unanswered, proactiveSent, waitingSince, conversation.messages); other working values go in state.<k>. A branch that ends without a reply on purpose ends at { op: no_reply } (an agent: its stay_silent tool), or she stays waiting for an answer. Contact fields hold facts about the person the team should see, and every change to one is a line in the conversation; several of one kind (her children, her orders) are one list field and the parts of one thing (her address) one object field (`contact_fields` save with keys or of), changed item by item or key by key by a memory step, never numbered fields. A journey moved over from another tool often keeps its steps, counters and flags in contact fields: tell the user, and move them to stages, facts and state.<k> when they agree (validate's CONTACT_FIELD_COUNTER and CONTACT_FIELD_STEP point at them).
 
-Writing first, three kinds the team may all call a campaign: a sequence (`sequences`, the app's campaigns screen: messages and waits over days, each person walking it until she replies), a broadcast (`create_campaign` with a template: one send to many now) and a campaign workflow (`create_campaign` with workflowId runs a workflow per person; `get_schema` kind guide, campaign). How many nudges or campaign sends a person gets: `workspace_settings` set_details sendLimits, and a timer trigger's maxUnanswered and quietHours, never a counter checked in every workflow.
+Writing first, three kinds the team may all call a campaign: a campaign (`campaigns`, the app's campaigns screen: messages and waits over days, each person walking it until she replies), a broadcast (`create_broadcast` with a template: one send to many now) and a campaign workflow (`create_broadcast` with workflowId runs a workflow per person; `get_schema` kind guide, campaign). How many nudges or campaign sends a person gets: `workspace_settings` set_details sendLimits, and a timer trigger's maxUnanswered and quietHours, never a counter checked in every workflow.
 
 What Tomo keeps so you need not, all optional (`get_schema` agent and `get_schema` workflow give the fields):
 
