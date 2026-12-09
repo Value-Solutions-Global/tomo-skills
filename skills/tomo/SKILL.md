@@ -2,7 +2,7 @@
 name: tomo
 description: Build, test and fix a business's WhatsApp and Instagram customer journey on Tomo through its builder MCP server. A journey is a folder of files (stages, workflows, agents, actions, knowledge, test scenarios) edited in drafts, merged into develop or preview, and promoted to Live. Use when the user mentions Tomo, a client's bot or journey, stages, agents, flows, test runs, team feedback on conversations, WhatsApp templates or going live, or when the tomo MCP server's tools (status, get_journey) are available.
 metadata:
-  version: "2026.12.07.1"
+  version: "2026.12.09.1"
 ---
 
 # Tomo
@@ -126,6 +126,7 @@ What Tomo keeps so you need not, all optional (`get_schema` agent and `get_schem
 - What the agent knows about her: showFields (a list, or all) puts her fields in every reply with the day each was updated, instead of nodes copying them into dynamicVariables; collect names the facts worth learning (about, offers, when), which the agent asks for when it fits and saves with save_contact. A fact that ends (a trip, an offer) takes ends: true on the agent's field or a memory node's until; past it the field reads as not set.
 - Who may write a fact: a field's writers (`contact_fields` save) keeps her word or an agent's guess off a field only the system or the team should set ("I paid" is no payment); `contact_fields` history shows each value with its source.
 - A tool or instructions only once something holds: available (a pay link once the terms are accepted), and a skill with when. Gate on facts that change rarely: each change costs the cached prompt.
+- A slow first reply: any model now and then takes 10 s or more to start (Gemini about 1 call in 100), on every host. An agent a customer waits on can set firstWait (8 to 10 s is a start) with a fallbackModel from another provider, which answers in its own time instead of the long wait; both calls are paid. Pick the wait from `get_metrics` by calls with calls.group node or model (ttftMs p50, p90, p99).
 - A false "done": a guard's { kind: claims } (or a guardrail node with it right before the send) stops a reply that claims what was not done. One more paid check: use it where a wrong "booked" or "sent" costs the business.
 
 Meeting the old way in a journey that works: offer the new one, change it only when the user agrees.
