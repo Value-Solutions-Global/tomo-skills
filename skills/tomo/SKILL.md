@@ -2,7 +2,7 @@
 name: tomo
 description: Build, test and fix a business's WhatsApp and Instagram customer journey on Tomo through its builder MCP server. A journey is a folder of files (stages, workflows, agents, actions, knowledge, test scenarios) edited in drafts, merged into develop or preview, and promoted to Live. Use when the user mentions Tomo, a client's bot or journey, stages, agents, flows, test runs, team feedback on conversations, WhatsApp templates or going live, or when the tomo MCP server's tools (status, get_journey) are available.
 metadata:
-  version: "2026.12.21.1"
+  version: "2026.12.21.2"
 ---
 
 # Tomo
@@ -22,7 +22,7 @@ Tomo node first. A code node is closed on the builder's journey screen: they can
 - count what happened: first what Tomo counts: conversation.customerMessages, botMessages, unanswered, proactiveSent, and nodes.<id>.visits (a node's runs in this run); a memory { add: 1 } only for what neither counts
 - save or clear a value: memory (state.<k> for the run, contact.<k> for the person; null clears; a list field: append, update, upsert, remove)
 - answer a question customers ask often with one fixed answer, before any model: answers (a table of questions and answers in knowledge/<name>.yaml, matched by meaning; no match goes on to the agent)
-- pull a fact out of what the customer wrote: an agent with output fields, or save_contact with contactFields
+- pull a fact out of what the customer wrote: an agent node with output fields, its prompt in aiprompts/<name>.md (never agents/: no agent the customer meets), or save_contact with contactFields
 - dates, numbers and words in a message: placeholders with helpers: since, within, add, format, plus, minus, length, default, find, key; {{conversation.messages | turn | last: 5 | from: customer | tapped | text}}
 - narrow a list (her messages, her threads, a list field, an outside answer): by a key, a number, a date, empty or not: helpers: where, reject, find, first, last, latest, earliest, within, before, length, key; {{contact.orders | where: total, gt, 100 | earliest: placed | key: id}}
 - do it once, or know it was already sent: marks: <name> on the send, then a condition on conversation.messages | sent: <name> (| marked, | node, | within, | before)
@@ -66,14 +66,14 @@ One journey per workspace: the stages a customer moves through and everything th
 - "stages/index.yaml": the stages (open, won, lost) and the entry stage. "stages/<id>.md": a stage's context.
 - "workflows/index.yaml" and "workflows/<name>.yaml": triggers and nodes; a workflow runs only in the stages it names. A workflow file is one business process, about 20 nodes; a bigger workflow is a folder, "workflows/<name>/", its nodes in several files.
 - "agents/<name>.md": settings, then instructions. One agent per person the customer talks to (its name, voice, how it writes): its jobs are its workflows in different stages (agents: on each) and tasks automations give it, never an agent per job ("Bestie Sales", "Bestie Proactive": validate warns AGENTS_LOOK_ALIKE). Agents move people between stages. Her fields reach it with showFields; its dynamicVariables: holds the rest that changes each reply (the time, a node's output), sent as data, never instructions.
-- "aiprompts/<name>.md": an AI node's own prompt (a checker, an extractor, a summary), the same format as an agent but never an agent: never assigned, handed to or listed. A helper prompt goes here, not in agents/; one already in agents/ moves with `rename_file` (its id: stays, so its history does).
+- "aiprompts/<name>.md": an AI node's own prompt (a checker, an extractor, a summary), the same format as an agent but never an agent: never assigned, handed to or listed. A helper prompt goes here, not in agents/; a new draft is born with Tomo's moves made (its answer lists them), and one still in agents/ of an older draft moves with `rename_file` (its id: stays, so its history does).
 - "actions/<name>.md", "mcp/<server>.yaml", "skills/<name>/SKILL.md", "knowledge/<name>.md": calls out, outside tools, instructions loaded when needed, knowledge.
 - "tests/scenarios/<name>.yaml", "tests/suites.yaml": the journey's tests. "migrations/<name>.yaml": who moves when stages change.
 - "design/<name>.yaml": the design, one a stage: what should happen to a person, in the business's words. Each start (what starts something) has steps, step under step, each naming the nodes that do it. A new start goes in the file of the one stage it can begin in (the file with stage: that stage; none yet: make "design/<stage id>.yaml"); one that can begin in every stage goes in the file with no stage ("design/always.yaml", made if missing). The nodes are how; the design is what. When the builder says "flow", "process" or "תהליך" they mean a start and its steps, never a file under workflows/. `get_schema` kind design gives the fields.
 
 Versions work like git branches, on four levels: drafts, develop, preview, Live. The levels are optional: each holds its own version, and work moves from any of them into any level.
 
-- Drafts: each worker's own work (the default is "draft"). A new draft starts from develop; `drafts create` from preview or live for a fix that must not wait for develop's work.
+- Drafts: each worker's own work (the default is "draft"). A new draft starts from develop; `drafts create` from preview or live for a fix that must not wait for develop's work. Every new draft is born on the new rules: Tomo moves the helper prompts validate names (AGENT_ONLY_AI_NODE) to aiprompts/ and writes oneAssignee: true in workflows/index.yaml, and the answer of the call that made it says what; validate lists what is left. To ship a fix without switching the organization to one assignee yet, delete that line; going Live with it while no automation assigns an agent at the start is refused, naming both ways.
 - Develop: where work is put together, tested and may break. `merge_draft` takes a draft there.
 - Preview: the last check before customers. `merge_draft` with into: "preview" takes a draft straight there; `promote` with to: "preview" brings develop's (or Live's: from: "live"). `run_tests` and `send_test_message` read preview unless you name a draft (draft: "develop" tests develop); `rerun_node`, `replay_run` and `node_tests` read the draft named "draft" unless you name another.
 - Live: what customers get. `promote` makes preview Live (from: "develop" skips preview). It may need an admin's approval; then the answer names the request.
