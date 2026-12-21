@@ -2,7 +2,7 @@
 name: tomo
 description: Build, test and fix a business's WhatsApp and Instagram customer journey on Tomo through its builder MCP server. A journey is a folder of files (stages, workflows, agents, actions, knowledge, test scenarios) edited in drafts, merged into develop or preview, and promoted to Live. Use when the user mentions Tomo, a client's bot or journey, stages, agents, flows, test runs, team feedback on conversations, WhatsApp templates or going live, or when the tomo MCP server's tools (status, get_journey) are available.
 metadata:
-  version: "2026.12.20.1"
+  version: "2026.12.21.1"
 ---
 
 # Tomo
@@ -66,6 +66,7 @@ One journey per workspace: the stages a customer moves through and everything th
 - "stages/index.yaml": the stages (open, won, lost) and the entry stage. "stages/<id>.md": a stage's context.
 - "workflows/index.yaml" and "workflows/<name>.yaml": triggers and nodes; a workflow runs only in the stages it names. A workflow file is one business process, about 20 nodes; a bigger workflow is a folder, "workflows/<name>/", its nodes in several files.
 - "agents/<name>.md": settings, then instructions. One agent per person the customer talks to (its name, voice, how it writes): its jobs are its workflows in different stages (agents: on each) and tasks automations give it, never an agent per job ("Bestie Sales", "Bestie Proactive": validate warns AGENTS_LOOK_ALIKE). Agents move people between stages. Her fields reach it with showFields; its dynamicVariables: holds the rest that changes each reply (the time, a node's output), sent as data, never instructions.
+- "aiprompts/<name>.md": an AI node's own prompt (a checker, an extractor, a summary), the same format as an agent but never an agent: never assigned, handed to or listed. A helper prompt goes here, not in agents/; one already in agents/ moves with `rename_file` (its id: stays, so its history does).
 - "actions/<name>.md", "mcp/<server>.yaml", "skills/<name>/SKILL.md", "knowledge/<name>.md": calls out, outside tools, instructions loaded when needed, knowledge.
 - "tests/scenarios/<name>.yaml", "tests/suites.yaml": the journey's tests. "migrations/<name>.yaml": who moves when stages change.
 - "design/<name>.yaml": the design, one a stage: what should happen to a person, in the business's words. Each start (what starts something) has steps, step under step, each naming the nodes that do it. A new start goes in the file of the one stage it can begin in (the file with stage: that stage; none yet: make "design/<stage id>.yaml"); one that can begin in every stage goes in the file with no stage ("design/always.yaml", made if missing). The nodes are how; the design is what. When the builder says "flow", "process" or "תהליך" they mean a start and its steps, never a file under workflows/. `get_schema` kind design gives the fields.
