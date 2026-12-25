@@ -2,7 +2,7 @@
 name: tomo
 description: Build, test and fix a business's WhatsApp and Instagram journey on Tomo through its builder MCP server. A journey is a folder of files (stages, workflows, agents, actions, knowledge, test scenarios) edited in drafts, merged into develop or preview, and promoted to Live. Use when the user mentions Tomo, a client's bot or journey, stages, agents, flows, test runs, team feedback on conversations, WhatsApp templates or going live, or when the tomo MCP server's tools (status, get_journey) are available.
 metadata:
-  version: "2026.12.24.2"
+  version: "2026.12.25.2"
 ---
 
 # Tomo
@@ -27,9 +27,10 @@ Tomo node first. A code node is closed on the builder's journey screen: they can
 - narrow a list (her messages, her threads, a list field, an outside answer): by a key, a number, a date, empty or not: helpers: where, reject, find, first, last, latest, earliest, within, before, length, key; {{contact.orders | where: total, gt, 100 | earliest: placed | key: id}}
 - do it once, or know it was already sent: marks: <name> on the send, then a condition on conversation.messages | sent: <name> (| marked, | node, | within, | before)
 - send text, buttons, a list, a file, a template, and wait for the answer: operation send (buttons, list, cards, form, location; next, other, noReply) and send_template
-- label, status, stage, note, block: the operation of that name (label, status, set_stage, note, block)
+- label, status, stage, note, block: the operation of that name (label, status, set_stage, note, block); a note is business only, what broke or did not work is technical_message
 - give the conversation to an agent, a person, a team or nobody: assign (agent: <agent id>, text, with; assign: a person, team or null for nobody) or distribute (Pick); handoff; add_participant (only follows). Components: handoff, pause, distribute, follow_up (get_schema kind guide)
 - wake an agent on a contact now, or ask another agent: wake_agent (agent: <agent id> or assigned, text, with) and ask_agent (its output answer); neither changes who is assigned
+- make two contacts one, for good: operation merge_contacts (by: whatsapp, phone, email or contact; a merge is final: tell the user first); where the customer types the number, the component tomo/connect_whatsapp, which sends a code there first
 - give an agent, a person or a team something to do later (a follow up, a renewal): task (for: agent:<agent id> | user:<id> | team:<id>, due: 10m | 2h | 1d, text); an agent's starts the task trigger's automation
 - end a branch with no reply on purpose (a thanks), so she stops waiting: operation no_reply (an agent: its stay_silent tool)
 - call an outside system and read its answer: action node (actions/<name>.md, run_action pins its sample; retry; sign for a signature)
