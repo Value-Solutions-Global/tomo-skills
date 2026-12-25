@@ -2,7 +2,7 @@
 name: tomo
 description: Build, test and fix a business's WhatsApp and Instagram journey on Tomo through its builder MCP server. A journey is a folder of files (stages, workflows, agents, actions, knowledge, test scenarios) edited in drafts, merged into develop or preview, and promoted to Live. Use when the user mentions Tomo, a client's bot or journey, stages, agents, flows, test runs, team feedback on conversations, WhatsApp templates or going live, or when the tomo MCP server's tools (status, get_journey) are available.
 metadata:
-  version: "2026.12.23.4"
+  version: "2026.12.24.2"
 ---
 
 # Tomo
@@ -22,7 +22,7 @@ Tomo node first. A code node is closed on the builder's journey screen: they can
 - count what happened: first what Tomo counts: conversation.customerMessages, botMessages, unanswered, proactiveSent, and nodes.<id>.visits (a node's runs in this run); a memory { add: 1 } only for what neither counts
 - save or clear a value: memory (state.<k> for the run, contact.<k> for the person; null clears; a list field: append, update, upsert, remove)
 - answer a question contacts ask often with one fixed answer, before any model: answers (a table of questions and answers in knowledge/<name>.yaml, matched by meaning; no match goes on to the agent)
-- pull a fact out of what the contact wrote: an AI node (type: agent) with output fields, its prompt in aiprompts/<name>.md (a prompt that never answers the contact), or save_contact with contactFields; without participants: true, only in an agent's workflow
+- pull a fact out of what the contact wrote: an AI node (type: agent) with output fields, its prompt in aiprompts/<name>.md (a prompt that never answers the contact), or save_contact with contactFields
 - dates, numbers and words in a message: placeholders with helpers: since, within, add, format, plus, minus, length, default, find, key; {{conversation.messages | turn | last: 5 | from: customer | tapped | text}}
 - narrow a list (her messages, her threads, a list field, an outside answer): by a key, a number, a date, empty or not: helpers: where, reject, find, first, last, latest, earliest, within, before, length, key; {{contact.orders | where: total, gt, 100 | earliest: placed | key: id}}
 - do it once, or know it was already sent: marks: <name> on the send, then a condition on conversation.messages | sent: <name> (| marked, | node, | within, | before)
@@ -68,7 +68,6 @@ One journey per workspace: the stages a contact moves through and everything tha
 - "workflows/index.yaml" and "workflows/<name>.yaml": triggers and nodes; a workflow runs only in the stages it names. A workflow file is one business process, about 20 nodes; a bigger workflow is a folder, "workflows/<name>/", its nodes in several files.
 - Agents: an agent is someone a contact is assigned to, like a person on the team: a group of workflows, never a prompt file. Agents are declared in workflows/index.yaml with a top level `agents: [{ id, name, workflows: [...] }]`, each workflow in at most one. Its workflows start only from what happens to it: `{ type: woken }`, `{ type: assigned }`, `{ type: participant }`, or a call. Assign, wake, task and pick name an agent by its id.
 - Automations: a workflow no agent lists. Every other trigger is in one, a message included; its nodes, one after the other, decide what to do: assign or wake an agent, or do the work and write to the contact themselves, AI nodes too. Nobody is ever assigned to an automation.
-- These are the rules of a journey with `participants: true` in workflows/index.yaml (every new one). One without it is on the older rules (an agent's workflows hold their own message trigger and run while it is assigned; an automation takes no AI node) until it is converted; `get_schema` kind guide answers by the rules its organization is on.
 - "agents/<name>.md": settings, then instructions: an AI prompt the agent answers with (its name, how it writes). A workflow's `agents:` lists the prompts it answers with; several prompts (sales, support) belong to one agent. Prompts move people between stages. Her fields reach it with showFields; its dynamicVariables: holds the rest that changes each reply (the time, a node's output), sent as data, never instructions.
 - "aiprompts/<name>.md": an AI node's own prompt (a checker, an extractor, a summary), the same format: it never answers the contact and is never handed to. A new helper prompt goes here; one already in agents/ can stay.
 - "actions/<name>.md", "mcp/<server>.yaml", "skills/<name>/SKILL.md", "knowledge/<name>.md": calls out, outside tools, instructions loaded when needed, knowledge.
@@ -77,7 +76,7 @@ One journey per workspace: the stages a contact moves through and everything tha
 
 Versions work like git branches, on four levels: drafts, develop, preview, Live. The levels are optional: each holds its own version, and work moves from any of them into any level.
 
-- Drafts: each worker's own work (the default is "draft"). A new draft starts from develop; `drafts create` from preview or live for a fix that must not wait for develop's work. Every new draft is born on the new rules: Tomo writes oneAssignee: true in workflows/index.yaml, and the answer of the call that made it says so; validate lists what is left. To ship a fix without switching the organization to one assignee yet, delete that line; going Live with it while no automation assigns an agent at the start is refused, naming both ways.
+- Drafts: each worker's own work (the default is "draft"). A new draft starts from develop; `drafts create` from preview or live for a fix that must not wait for develop's work.
 - Develop: where work is put together, tested and may break. `merge_draft` takes a draft there.
 - Preview: the last check before contacts. `merge_draft` with into: "preview" takes a draft straight there; `promote` with to: "preview" brings develop's (or Live's: from: "live"). `run_tests` and `send_test_message` read preview unless you name a draft (draft: "develop" tests develop); `rerun_node`, `replay_run` and `node_tests` read the draft named "draft" unless you name another.
 - Live: what contacts get. `promote` makes preview Live (from: "develop" skips preview). It may need an admin's approval; then the answer names the request.
@@ -100,6 +99,7 @@ Making this journey behave like another organization's, whole or in one part, in
 - One is assigned to a contact, a person or an agent, or nobody; only they answer. Participants, people or agents, follow: people are notified of each message; an agent runs nothing until a node wakes it, then reads the whole chat, and nothing it writes reaches the contact (a public reply to an Instagram comment does). Whoever is replaced stays a participant.
 - A message starts automations only. For an agent to answer, build it: [On message] → [Who is assigned?]: nobody → [Assign Naomi], an agent → [Wake the assigned agent], a person → stop (`get_schema` kind guide, method answer_messages). Ask the user when not to assign, and put those conditions before the assign.
 - Assign changes who is responsible. Wake runs an agent now, with a text and values, and changes nobody.
+- A contact has one conversation, with no channel, one or several in it: assigning has nothing to do with a channel. `contacts` create and import make one with no channel (a lead from a form) and assign it at once. A message goes on the channel the contact last wrote on, unless channelId names another of theirs; a contact with only a phone gets a template from the WhatsApp number named.
 - A handoff passes the contact on: the person is assigned and the agent stops, or the person joins and the agent keeps answering; ask which, and whether its last words in that answer still go out (sendAnswer). A task asks for something and the agent keeps answering. Neither touches the toggle, and reminders and campaigns go on unless a campaign node stops them.
 - The toggle off: no automatic message of any kind reaches the contact (a campaign may be set to send anyway); work in the background goes on. An Off a person chose for some hours ends by itself or by a person, never by an assign.
 - A person who writes in the inbox gets the contact for 2 hours with the toggle off; then the agent that had it gets it back. One that is theirs already (Take over) has no 2 hours. A `send_message` of yours does this only when the user chose pauseHours.
