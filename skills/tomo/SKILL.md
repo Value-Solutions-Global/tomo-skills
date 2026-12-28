@@ -2,7 +2,7 @@
 name: tomo
 description: Build, test and fix a business's WhatsApp and Instagram journey on Tomo through its builder MCP server. A journey is a folder of files (stages, workflows, agents, actions, knowledge, test scenarios) edited in drafts, merged into develop or preview, and promoted to Live. Use when the user mentions Tomo, a client's bot or journey, stages, agents, workflows, test runs, team feedback on conversations, WhatsApp templates or going live, or when the tomo MCP server's tools (status, get_journey) are available.
 metadata:
-  version: "2026.12.27.6"
+  version: "2026.12.28.1"
 ---
 
 # Tomo
@@ -31,16 +31,16 @@ Tomo node first. A code node is closed on the builder's journey screen: they can
 - give the conversation to an agent, a person, a team or nobody: assign (agent: <agent id>, text, with; assign: a person, team or null for nobody) or distribute (Pick); handoff; add_participant (only follows). Components: handoff, pause, distribute, follow_up (get_schema kind guide)
 - wake an agent on a contact now, or ask another agent: wake_agent (agent: <agent id> or assigned, text, with) and ask_agent (its output answer); neither changes who is assigned
 - make two contacts one, for good: operation merge_contacts (by: whatsapp, phone, email or contact; a merge is final: tell the user first); where the contact types the number, the component tomo/connect_whatsapp, which sends a code there first
-- give an agent, a person or a team something to do later (a follow up, a renewal): task (for: agent:<agent id> | user:<id> | team:<id>, due: 10m | 2h | 1d, text); an agent's starts the task trigger's automation
+- give an agent, a person or a team something to do later (a follow up, a renewal): task (for: agent:<id> | user:<id> | team:<id> | "{{conversation.assignedTo}}", text, after: 2h or at: "{{contact.date}}"). Creation ends the workflow. A task is due ({ type: task, when: due }) starts the next one
 - end a branch with no reply on purpose (a thanks), so she stops waiting: operation no_reply (an agent: its stay_silent tool)
 - call an outside system and read its answer: action node (actions/<name>.md, run_action pins its sample; retry; sign for a signature)
 - tell an outside system something happened: operation webhook (POST, Idempotency-Key, sign, retry)
 - answer the caller of a webhook trigger: respond
-- wait, follow up later, stop a follow up, wait for a person to approve: operation wait, start_timer with a timer trigger (or an agent's timer:<id> tool), cancel_timer, approval; a date in a contact field: a date trigger
+- wait, follow up later, stop a follow up, wait for a person to approve: operation wait for the same run, task for a new run, task tool list and cancel by key, approval for a person, date trigger for a contact field. Older workflows still support start_timer and cancel_timer
 - repeat for every item of a list, or of the items a filter keeps: for_each ({{item}} inside); items takes the list helpers: items: "contact.orders | where: total, gt, 100 | first: 5"
 - the same nodes from several places: a component (a workflow with a { type: called, start } trigger) and a call node; for who takes the conversation, Tomo's components (handoff, pause, distribute, follow_up) instead
 - run things side by side: parallel
-- check an answer before it goes out: an agent's guard (every reply of that agent); a guardrail node for one place in a workflow
+- check an answer before it goes out: a guardrail node between the AI node and the send (method writer_checker)
 
 A code node is only for:
 
