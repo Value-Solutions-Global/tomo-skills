@@ -2,7 +2,7 @@
 name: tomo
 description: Build, test and fix a business's WhatsApp and Instagram journey on Tomo through its builder MCP server. A journey is a folder of files (stages, workflows, agents, actions, knowledge, test scenarios) edited in drafts, merged into develop or preview, and promoted to Live. Use when the user mentions Tomo, a client's bot or journey, stages, agents, workflows, test runs, team feedback on conversations, WhatsApp templates or going live, or when the tomo MCP server's tools (status, get_journey) are available.
 metadata:
-  version: "2026.12.28.1"
+  version: "2026.12.28.2"
 ---
 
 # Tomo
@@ -141,7 +141,7 @@ Writing first, three kinds the team may all call a campaign: a campaign (`campai
 
 What Tomo keeps so you need not, all optional (`get_schema` agent and `get_schema` workflow give the fields):
 
-- What was already sent: marks: <name> on the send, send_template or handoff node, then a condition on conversation.messages | sent: <name> (yes or no); | marked: <name> with | within: or | before: turn says when, | step: <id> reads what one node sent (the helper keeps its name). Not a memory key or a label set after the send.
+- What was already sent: marks: <name> on the send, send_template or handoff node, then a condition on conversation.messages | sent: <name> (yes or no); | marked: <name> with | within: or | before: turn says when, | node: <id> reads what one node sent. Not a memory key or a label set after the send.
 - Where she is in the script: nodes.<id>.visits (a node's runs in this run), conversation.stageWas and stageSince (her last move), message.reply.step (the node whose question her tap answers). Not a node's name kept in state.<k> or a field.
 - What the agent knows about her: showFields (a list, or all) puts her fields in every reply with the day each was updated, instead of nodes copying them into dynamicVariables; collect names the facts worth learning (about, offers, when), which the agent asks for when it fits and saves with save_contact. A fact that ends (a trip, an offer) takes ends: true on the agent's field or a memory node's until; past it the field reads as not set.
 - Who may write a fact: a field's writers (`contact_fields` save) keeps her word or an agent's guess off a field only the system or the team should set ("I paid" is no payment); `contact_fields` history shows each value with its source.
