@@ -2,7 +2,7 @@
 name: tomo
 description: Build, test and fix a business's WhatsApp and Instagram journey on Tomo through its builder MCP server. A journey is a folder of files (stages, workflows, agents, actions, knowledge, test scenarios) edited in drafts, merged into develop or preview, and promoted to Live. Use when the user mentions Tomo, a client's bot or journey, stages, agents, workflows, test runs, team feedback on conversations, WhatsApp templates or going live, or when the tomo MCP server's tools (status, get_journey) are available.
 metadata:
-  version: "2026.12.29.1"
+  version: "2026.12.31.1"
 ---
 
 # Tomo
@@ -56,7 +56,7 @@ Before writing one, tell the user which of these it is. A need on neither list: 
 
 The tools come from the "tomo" MCP server. Without `status` among your tools it is not connected; tell the user how:
 
-1. Claude Code: `claude mcp add --transport http --scope user tomo https://api.tomoapp.co.il/mcp`. Claude (web or desktop): a custom connector with that URL. A browser sign in opens; nothing to paste. One sign in reaches every organization where the user builds: `list_workspaces`, and each call names its "workspace".
+1. Claude Code: `claude mcp add --transport http --scope user tomo https://api.tomoapp.co.il/mcp`. Claude (web or desktop): a custom connector with that URL. A browser sign in opens; nothing to paste. One sign in reaches every organization where the user builds: `list_workspaces`, and each call names its "workspace". An agency connects before its first client too: its client link and team work with no organization, and `create_workspace` opens one when the user asks.
 2. Another agent: the same URL, signing in through the browser too (the web app's page Connect your AI shows how). A full access token from before still works, as the header `Authorization: Bearer <token>`, and reaches one organization; no new one is made. Never ask the user to paste a token into the chat.
 
 Restart the agent afterwards.
