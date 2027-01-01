@@ -2,7 +2,7 @@
 name: tomo
 description: Build, test and fix a business's WhatsApp and Instagram journey on Tomo through its builder MCP server. A journey is a folder of files (stages, workflows, agents, actions, knowledge, test scenarios) edited in drafts, merged into develop or preview, and promoted to Live. Use when the user mentions Tomo, a client's bot or journey, stages, agents, workflows, test runs, team feedback on conversations, WhatsApp templates or going live, or when the tomo MCP server's tools (status, get_journey) are available.
 metadata:
-  version: "2026.12.31.1"
+  version: "2027.01.01.1"
 ---
 
 # Tomo
@@ -21,6 +21,7 @@ Tomo node first. A code node is closed on the builder's journey screen: they can
 - choose a way by what the contact means: decide (a decisions model, its answers each with next), or a message trigger's meaning filter
 - count what happened: first what Tomo counts: conversation.contactMessages, botMessages, unanswered, proactiveSent, and nodes.<id>.visits (a node's runs in this run); a memory { add: 1 } only for what neither counts
 - save or clear a value: memory (state.<k> for the run, contact.<k> for the person; null clears; a list field: append, update, upsert, remove)
+- calculate (multiply, divide, a percent, rounding, a sum or average over a list): memory with { calculate: "{{contact.sales}} * 13.5% * 12" } on a state.<k> or contact.<k> (round(x, 2), sum({{contact.orders}}, total)); an agent: its calculate tool
 - answer a question contacts ask often with one fixed answer, before any model: answers (a table of questions and answers in knowledge/<name>.yaml, matched by meaning; no match goes on to the agent)
 - pull a fact out of what the contact wrote: an AI node (type: agent) with output fields, its prompt in aiprompts/<name>.md (a prompt that never answers the contact), or save_contact with contactFields
 - dates, numbers and words in a message: placeholders with helpers: since, within, add, format, plus, minus, length, default, find, key; {{conversation.messages | turn | last: 5 | from: contact | tapped | text}}
@@ -44,7 +45,7 @@ Tomo node first. A code node is closed on the builder's journey screen: they can
 
 A code node is only for:
 
-- math past plus and minus: multiply, divide, a percent, rounding, a sum or average over a list
+- math the calculator has no function for: a logarithm, or a sum of each item's price times its quantity
 - reshaping a list no path or helper reads as it is: sort, group, remove duplicates or join the items of an outside answer
 - text work no helper does: cut, replace, split, change case (to compare, a condition's ignoreCase), or pull a value out with a pattern
 - outside calls with logic between them in one node: paging until done, or a token or signature an action's sign cannot make
